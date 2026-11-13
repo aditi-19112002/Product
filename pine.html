@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maths World - Real Life Maths</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:'Trebuchet MS',Arial,sans-serif;
+ background:#fff9ed;color:#343044;
+ min-height:100vh;
+}
+header{
+ background:#fff;padding:17px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #eee;
+}
+.logo{font-size:23px;font-weight:900;color:#7653c9}
+.logo span{color:#f39b43}
+header small{color:#999}
+main{max-width:1000px;margin:30px auto;padding:0 16px}
+.intro{text-align:center;margin-bottom:24px}
+.intro h1{font-size:clamp(27px,5vw,40px);color:#45376b}
+.intro p{color:#96909e;margin-top:9px}
+.game{
+ background:white;border-radius:22px;
+ box-shadow:0 10px 40px #8e77551c;
+ overflow:hidden;border:1px solid #f1eadf;
+}
+.top{
+ background:#f4edff;padding:18px 23px;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.level{font-weight:bold;color:#7752c9}
+.score{color:#7653c9;font-weight:bold}
+.scene{
+ padding:25px 20px;
+ background:linear-gradient(180deg,#fffaf0,#fff);
+ text-align:center;
+}
+.shop{
+ font-size:15px;color:#aa865a;
+ margin-bottom:12px;font-weight:bold;
+}
+.fruits{
+ min-height:165px;
+ display:flex;flex-wrap:wrap;
+ justify-content:center;align-content:center;
+ gap:10px;padding:15px;
+ background:#fff9ed;border-radius:16px;
+ border:2px dashed #f1dfbe;
+}
+.fruit{
+ font-size:43px;
+ display:inline-flex;
+ justify-content:center;align-items:center;
+ width:62px;height:62px;
+ background:white;border-radius:15px;
+ box-shadow:0 3px 8px #bba78330;
+ animation:pop .35s ease;
+}
+@keyframes pop{
+ from{transform:scale(.2);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+.question{
+ font-size:clamp(18px,4vw,25px);
+ font-weight:bold;line-height:1.5;
+ margin:24px 0 10px;
+}
+.sub{font-size:14px;color:#999}
+.math{
+ display:flex;align-items:center;
+ justify-content:center;gap:13px;
+ margin:22px 0;font-size:27px;font-weight:bold;
+ color:#7653c9;
+}
+.answer{
+ width:95px;padding:12px;
+ border:2px solid #ded4f6;border-radius:12px;
+ text-align:center;font-size:23px;
+ outline:none;color:#5840aa;
+}
+.answer:focus{border-color:#7955d9}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button{
+ border:0;padding:13px 22px;border-radius:11px;
+ font-weight:bold;font-size:15px;cursor:pointer;
+}
+.check{background:#7653c9;color:white}
+.next{background:#fff0d9;color:#9a6824}
+button:hover{filter:brightness(.95)}
+.feedback{
+ min-height:35px;text-align:center;
+ margin:15px;color:#26a36b;font-weight:bold;
+ font-size:17px;
+}
+.progress{
+ height:7px;background:#eee8f8;
+ border-radius:20px;overflow:hidden;margin-top:20px;
+}
+.bar{height:100%;width:0;background:#8b69dd;transition:.4s}
+footer{text-align:center;padding:18px;color:#aaa;font-size:13px}
+@media(max-width:500px){
+ .fruit{width:48px;height:48px;font-size:34px}
+ .scene{padding:15px 10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🍭 Maths<span>World</span></div>
+ <small>Learn Maths With Fun</small>
+</header>
+
+<main>
+ <div class="intro">
+  <h1>Let's Learn Maths! 🎓</h1>
+  <p>Real life questions. Real objects. Easy learning.</p>
+ </div>
+
+ <div class="game">
+  <div class="top">
+   <div class="level" id="level">LEVEL 01 · SUBTRACTION</div>
+   <div class="score">⭐ Score: <span id="score">0</span></div>
+  </div>
+
+  <div class="scene">
+   <div class="shop" id="shop">🥭 MANGO SHOP</div>
+
+   <div class="fruits" id="fruits"></div>
+
+   <div class="question" id="question"></div>
+   <div class="sub" id="sub"></div>
+
+   <div class="math" id="math"></div>
+
+   <div class="actions">
+    <button class="check" onclick="checkAnswer()">Check Answer ✓</button>
+    <button class="next" onclick="nextQuestion()">Next Question →</button>
+   </div>
+
+   <div class="feedback" id="feedback"></div>
+   <div class="progress"><div class="bar" id="bar"></div></div>
+  </div>
+ </div>
+</main>
+
+<footer>Made with ❤️ for little Maths learners</footer>
+
+<script>
+const questions=[
+ {
+  title:"🥭 MANGO SHOP",
+  emoji:"🥭",
+  type:"minus",
+  total:10,change:3,
+  text:"Raju had 10 mangoes. He sold 3 mangoes. How many mangoes are left?",
+  explain:"10 mangoes − 3 sold = 7 mangoes left."
+ },
+ {
+  title:"🍎 APPLE MARKET",
+  emoji:"🍎",
+  type:"plus",
+  total:5,change:4,
+  text:"A basket has 5 apples. Mother puts 4 more apples into it. How many apples are there now?",
+  explain:"5 apples + 4 apples = 9 apples."
+ },
+ {
+  title:"🍌 BANANA SHOP",
+  emoji:"🍌",
+  type:"minus",
+  total:12,change:5,
+  text:"There are 12 bananas. 5 bananas are eaten. How many bananas remain?",
+  explain:"12 bananas − 5 bananas = 7 bananas."
+ },
+ {
+  title:"🍊 ORANGE MARKET",
+  emoji:"🍊",
+  type:"plus",
+  total:7,change:6,
+  text:"A fruit seller has 7 oranges. He buys 6 more. How many oranges does he have?",
+  explain:"7 oranges + 6 oranges = 13 oranges."
+ },
+ {
+  title:"🛒 GROCERY SHOP",
+  emoji:"💰",
+  type:"minus",
+  total:100,change:35,
+  text:"Riya has ₹100. She buys a toy for ₹35. How much money is left?",
+  explain:"₹100 − ₹35 = ₹65 left."
+ },
+ {
+  title:"🎈 BIRTHDAY PARTY",
+  emoji:"🎈",
+  type:"plus",
+  total:8,change:7,
+  text:"There are 8 balloons. Dad brings 7 more balloons. How many balloons are there?",
+  explain:"8 + 7 = 15 balloons."
+ }
+];
+
+let index=0,score=0,solved=false;
+let current=questions[0];
+
+function render(){
+ current=questions[index];
+ solved=false;
+
+ document.getElementById("level").textContent=
+ "LEVEL "+String(index+1).padStart(2,"0")+" · "+
+ (current.type==="minus"?"SUBTRACTION":"ADDITION");
+
+ document.getElementById("shop").textContent=current.title;
+ document.getElementById("question").textContent=current.text;
+ document.getElementById("sub").textContent=
+ "Look carefully at the objects and solve the question.";
+
+ document.getElementById("feedback").textContent="";
+ document.getElementById("math").innerHTML=
+ current.total+" "+(current.type==="minus"?"−":"+")+" "+
+ current.change+" = "+
+ '<input class="answer" id="answer" type="number" placeholder="?">';
+
+ document.getElementById("bar").style.width=
+ (index/questions.length*100)+"%";
+
+ showFruits(current.total);
+}
+
+function showFruits(n){
+ const area=document.getElementById("fruits");
+ area.innerHTML="";
+ for(let i=0;i<n;i++){
+  let f=document.createElement("div");
+  f.className="fruit";
+  f.textContent=current.emoji;
+  area.appendChild(f);
+ }
+}
+
+function checkAnswer(){
+ if(solved)return;
+ const input=document.getElementById("answer");
+ if(!input.value){
+  document.getElementById("feedback").textContent=
+  "✏️ Please enter your answer!";
+  return;
+ }
+
+ const correct=current.type==="minus"?
+ current.total-current.change:
+ current.total+current.change;
+
+ if(Number(input.value)===correct){
+  solved=true;score+=10;
+  document.getElementById("score").textContent=score;
+  document.getElementById("feedback").textContent=
+  "🎉 Excellent! Your answer is correct!";
+  input.disabled=true;
+
+  if(current.type==="minus"){
+   const fruits=document.querySelectorAll(".fruit");
+   for(let i=0;i<current.change;i++){
+    let f=fruits[fruits.length-1-i];
+    if(f)f.style.opacity="0";
+   }
+   setTimeout(()=>showFruits(correct),500);
+  }else{
+   setTimeout(()=>showFruits(correct),300);
+  }
+
+  document.getElementById("sub").textContent=current.explain;
+  celebrate();
+ }else{
+  document.getElementById("feedback").textContent=
+  "😊 Try again! Count the objects carefully.";
+ }
+}
+
+function nextQuestion(){
+ index=(index+1)%questions.length;
+ render();
+}
+
+function celebrate(){
+ const emojis=["🎉","✨","⭐","🎊"];
+ for(let i=0;i<18;i++){
+  const el=document.createElement("div");
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.cssText=
+  "position:fixed;left:"+Math.random()*100+
+  "%;top:-30px;font-size:25px;pointer-events:none;z-index:10;transition:transform 2s,opacity 2s";
+  document.body.appendChild(el);
+  setTimeout(()=>{
+   el.style.transform="translateY(100vh) rotate(500deg)";
+   el.style.opacity="0";
+  },50);
+  setTimeout(()=>el.remove(),2200);
+ }
+}
+render();
+</script>
+</body>
+</html>

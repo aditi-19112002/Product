@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Roomify - Virtual Designer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#eeeae3;color:#292923;
+ font-family:Arial,sans-serif;padding:25px;
+}
+.app{max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#b77b53}
+header p{font-size:12px;color:#777;margin-top:5px}
+button{cursor:pointer;border:0;font-weight:bold}
+.tag{background:#292923;color:white;padding:10px 16px;border-radius:30px;font-size:11px}
+h1{font-size:32px;margin-bottom:8px}
+.sub{color:#777;font-size:14px;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:20px}
+.room-card,.controls{
+ background:#fff;border-radius:18px;padding:18px;
+ box-shadow:0 10px 35px #3331;
+}
+.room{
+ height:470px;position:relative;overflow:hidden;
+ background:#d7c5ad;border-radius:12px;
+ perspective:900px;
+ transition:background .3s;
+}
+.wall{
+ position:absolute;inset:0 0 32% 0;
+ background:#e6d5bf;
+ transition:background .3s;
+}
+.window{
+ position:absolute;top:35px;right:40px;
+ width:105px;height:130px;
+ background:linear-gradient(135deg,#a8d8ed,#e4f5fa);
+ border:9px solid #fff;
+ box-shadow:0 4px 15px #0002;
+}
+.window:before,.window:after{
+ content:"";position:absolute;background:white;
+}
+.window:before{width:5px;height:100%;left:50%}
+.window:after{height:5px;width:100%;top:50%}
+.floor{
+ position:absolute;bottom:0;left:0;width:100%;height:33%;
+ background:repeating-linear-gradient(90deg,#a77c53 0 2px,#bb9269 2px 80px);
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+}
+.rug{
+ position:absolute;bottom:25px;left:50%;
+ transform:translateX(-50%);
+ width:65%;height:90px;border-radius:50%;
+ background:#c58f79;border:5px solid #d8aa94;
+}
+.sofa{
+ position:absolute;bottom:105px;left:50%;
+ transform:translateX(-50%);
+ width:230px;height:95px;background:#9a7460;
+ border-radius:18px 18px 12px 12px;
+ box-shadow:inset 0 -12px #755341,0 12px 12px #0002;
+ transition:.3s;
+}
+.sofa:before{
+ content:"";position:absolute;top:-38px;left:0;
+ width:100%;height:55px;background:inherit;
+ border-radius:18px 18px 7px 7px;
+ box-shadow:inset 0 0 0 5px #ffffff25;
+}
+.sofa:after{
+ content:"";position:absolute;left:12px;right:12px;top:25px;
+ height:55px;border-left:3px solid #ffffff40;
+ border-right:3px solid #ffffff40;
+}
+.table{
+ position:absolute;bottom:40px;left:50%;
+ transform:translateX(-50%);
+ width:115px;height:28px;background:#704b36;
+ border-radius:50%;
+ box-shadow:0 20px 0 -10px #503724;
+}
+.table:after{
+ content:"";position:absolute;left:10px;top:15px;
+ width:7px;height:45px;background:#503724;
+ box-shadow:88px 0 #503724;
+}
+.plant{
+ position:absolute;bottom:115px;left:35px;font-size:65px;
+ filter:drop-shadow(0 5px 3px #0002);
+}
+.lamp{
+ position:absolute;bottom:125px;right:45px;font-size:65px;
+}
+.picture{
+ position:absolute;top:45px;left:45px;
+ width:85px;height:85px;background:#fff;
+ border:7px solid white;box-shadow:0 3px 10px #0002;
+ display:grid;place-items:center;font-size:42px;
+}
+.room.dark .wall{background:#343544}
+.room.dark .floor{filter:brightness(.5)}
+.room.dark:after{
+ content:"";position:absolute;inset:0;
+ background:#15172c66;pointer-events:none;
+}
+.room.dark .window{background:linear-gradient(135deg,#192e54,#536a9b)}
+.room.dark .sofa{filter:brightness(.7)}
+.controls h3{font-size:16px;margin-bottom:15px}
+.section{margin-bottom:24px}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.color{
+ width:35px;height:35px;border-radius:50%;
+ border:3px solid white;outline:1px solid #ccc;
+}
+.color.selected{outline:2px solid #292923}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option{
+ padding:13px 5px;background:#f1eee8;border-radius:10px;
+ font-size:12px;transition:.2s;
+}
+.option.active{background:#292923;color:white}
+.range{width:100%;accent-color:#a66f4b}
+.action{
+ width:100%;padding:13px;border-radius:10px;
+ background:#292923;color:white;margin-top:8px;
+}
+.action.light{background:#eeeae3;color:#292923}
+.status{font-size:11px;color:#888;margin-top:12px;text-align:center}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ .room{height:420px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div>
+  <div class="logo">ROOM<span>IFY.</span></div>
+  <p>YOUR SPACE. YOUR STYLE.</p>
+ </div>
+ <span class="tag">✦ DESIGN STUDIO</span>
+</header>
+
+<h1>Design Your Dream Room</h1>
+<p class="sub">Customize your space with just one click.</p>
+
+<div class="layout">
+ <div class="room-card">
+  <div class="room" id="room">
+   <div class="wall" id="wall"></div>
+   <div class="window"></div>
+   <div class="picture" id="picture">🌄</div>
+   <div class="plant">🪴</div>
+   <div class="lamp" id="lamp">💡</div>
+   <div class="rug"></div>
+   <div class="sofa" id="sofa"></div>
+   <div class="table"></div>
+   <div class="floor"></div>
+  </div>
+ </div>
+
+ <div class="controls">
+  <div class="section">
+   <h3>🎨 Wall Colors</h3>
+   <div class="colors">
+    <button class="color selected" style="background:#e6d5bf" data-color="#e6d5bf"></button>
+    <button class="color" style="background:#c8d9cc" data-color="#c8d9cc"></button>
+    <button class="color" style="background:#d6c3e6" data-color="#d6c3e6"></button>
+    <button class="color" style="background:#d5dce9" data-color="#d5dce9"></button>
+    <button class="color" style="background:#edc7bd" data-color="#edc7bd"></button>
+    <button class="color" style="background:#b5b1a5" data-color="#b5b1a5"></button>
+   </div>
+  </div>
+
+  <div class="section">
+   <h3>🛋️ Sofa Style</h3>
+   <div class="options" id="sofas">
+    <button class="option active" data-color="#9a7460">Classic</button>
+    <button class="option" data-color="#657d74">Modern</button>
+    <button class="option" data-color="#827a9b">Luxury</button>
+    <button class="option" data-color="#bd8b65">Vintage</button>
+   </div>
+  </div>
+
+  <div class="section">
+   <h3>🖼️ Wall Art</h3>
+   <div class="options" id="arts">
+    <button class="option active">🌄 Nature</button>
+    <button class="option">🌸 Flowers</button>
+    <button class="option">🌌 Galaxy</button>
+    <button class="option">🎨 Abstract</button>
+   </div>
+  </div>
+
+  <div class="section">
+   <h3>☀️ Room Lighting</h3>
+   <input type="range" min="30" max="130" value="100" class="range" id="light">
+  </div>
+
+  <div class="section">
+   <h3>🌙 Day / Night</h3>
+   <div class="options">
+    <button class="option active" id="day">☀️ Day Mode</button>
+    <button class="option" id="night">🌙 Night Mode</button>
+   </div>
+  </div>
+
+  <button class="action" id="random">✨ Surprise Me</button>
+  <button class="action light" id="reset">↻ Reset Room</button>
+  <p class="status" id="status">Your dream room is ready!</p>
+ </div>
+</div>
+</div>
+
+<script>
+const wall=document.getElementById('wall');
+const room=document.getElementById('room');
+const sofa=document.getElementById('sofa');
+const picture=document.getElementById('picture');
+const lamp=document.getElementById('lamp');
+const status=document.getElementById('status');
+
+document.querySelectorAll('.color').forEach(btn=>{
+ btn.onclick=()=>{
+  wall.style.background=btn.dataset.color;
+  document.querySelectorAll('.color').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  status.textContent='Wall color updated successfully!';
+ };
+});
+
+document.querySelectorAll('#sofas .option').forEach(btn=>{
+ btn.onclick=()=>{
+  sofa.style.background=btn.dataset.color;
+  select(btn,'#sofas');
+  status.textContent='New sofa style applied!';
+ };
+});
+
+document.querySelectorAll('#arts .option').forEach(btn=>{
+ btn.onclick=()=>{
+  picture.textContent=btn.textContent.split(' ')[0];
+  select(btn,'#arts');
+  status.textContent='Wall art changed!';
+ };
+});
+
+function select(btn,parent){
+ document.querySelectorAll(parent+' .option').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+
+document.getElementById('light').oninput=e=>{
+ room.style.filter=`brightness(${e.target.value/100})`;
+};
+
+document.getElementById('day').onclick=()=>{
+ room.classList.remove('dark');
+ select(document.getElementById('day'),'.options');
+ status.textContent='Day mode activated ☀️';
+};
+document.getElementById('night').onclick=()=>{
+ room.classList.add('dark');
+ select(document.getElementById('night'),'.options');
+ status.textContent='Night mode activated 🌙';
+};
+
+document.getElementById('random').onclick=()=>{
+ const colors=['#e6d5bf','#c8d9cc','#d6c3e6','#d5dce9','#edc7bd'];
+ const sofas=['#9a7460','#657d74','#827a9b','#bd8b65'];
+ wall.style.background=colors[Math.floor(Math.random()*colors.length)];
+ sofa.style.background=sofas[Math.floor(Math.random()*sofas.length)];
+ picture.textContent=['🌄','🌸','🌌','🎨'][Math.floor(Math.random()*4)];
+ status.textContent='✨ Surprise design generated!';
+};
+
+document.getElementById('reset').onclick=()=>{
+ wall.style.background='#e6d5bf';
+ sofa.style.background='#9a7460';
+ picture.textContent='🌄';
+ room.classList.remove('dark');
+ room.style.filter='brightness(1)';
+ document.getElementById('light').value=100;
+ status.textContent='Room restored to original design!';
+};
+</script>
+</body>
+</html>
