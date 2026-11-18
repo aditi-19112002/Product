@@ -3,293 +3,663 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Roomify - Virtual Designer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Status Clone</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
 body{
- background:#eeeae3;color:#292923;
- font-family:Arial,sans-serif;padding:25px;
+ background:#dce5e1;
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ min-height:100vh;
 }
-.app{max-width:1100px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:#b77b53}
-header p{font-size:12px;color:#777;margin-top:5px}
-button{cursor:pointer;border:0;font-weight:bold}
-.tag{background:#292923;color:white;padding:10px 16px;border-radius:30px;font-size:11px}
-h1{font-size:32px;margin-bottom:8px}
-.sub{color:#777;font-size:14px;margin-bottom:25px}
-.layout{display:grid;grid-template-columns:1fr 280px;gap:20px}
-.room-card,.controls{
- background:#fff;border-radius:18px;padding:18px;
- box-shadow:0 10px 35px #3331;
+
+.phone{
+ width:390px;
+ height:780px;
+ max-height:95vh;
+ background:white;
+ border-radius:25px;
+ overflow:hidden;
+ box-shadow:0 15px 50px #0003;
+ position:relative;
 }
-.room{
- height:470px;position:relative;overflow:hidden;
- background:#d7c5ad;border-radius:12px;
- perspective:900px;
- transition:background .3s;
+
+/* HEADER */
+
+.header{
+ background:#075e54;
+ color:white;
+ padding:20px 18px 0;
 }
-.wall{
- position:absolute;inset:0 0 32% 0;
- background:#e6d5bf;
- transition:background .3s;
+
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:23px;
+ padding-bottom:12px;
 }
-.window{
- position:absolute;top:35px;right:40px;
- width:105px;height:130px;
- background:linear-gradient(135deg,#a8d8ed,#e4f5fa);
- border:9px solid #fff;
- box-shadow:0 4px 15px #0002;
+
+.top span{
+ cursor:pointer;
 }
-.window:before,.window:after{
- content:"";position:absolute;background:white;
+
+.tabs{
+ display:flex;
+ justify-content:space-around;
 }
-.window:before{width:5px;height:100%;left:50%}
-.window:after{height:5px;width:100%;top:50%}
-.floor{
- position:absolute;bottom:0;left:0;width:100%;height:33%;
- background:repeating-linear-gradient(90deg,#a77c53 0 2px,#bb9269 2px 80px);
- clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+
+.tabs span{
+ padding:14px 12px;
+ opacity:.7;
+ cursor:pointer;
+ font-size:14px;
 }
-.rug{
- position:absolute;bottom:25px;left:50%;
- transform:translateX(-50%);
- width:65%;height:90px;border-radius:50%;
- background:#c58f79;border:5px solid #d8aa94;
+
+.tabs .active{
+ opacity:1;
+ border-bottom:3px solid white;
 }
-.sofa{
- position:absolute;bottom:105px;left:50%;
- transform:translateX(-50%);
- width:230px;height:95px;background:#9a7460;
- border-radius:18px 18px 12px 12px;
- box-shadow:inset 0 -12px #755341,0 12px 12px #0002;
- transition:.3s;
+
+/* CONTENT */
+
+.content{
+ height:calc(100% - 108px);
+ overflow-y:auto;
+ background:#fff;
 }
-.sofa:before{
- content:"";position:absolute;top:-38px;left:0;
- width:100%;height:55px;background:inherit;
- border-radius:18px 18px 7px 7px;
- box-shadow:inset 0 0 0 5px #ffffff25;
+
+.section-title{
+ padding:18px 16px 10px;
+ color:#777;
+ font-size:13px;
+ font-weight:bold;
 }
-.sofa:after{
- content:"";position:absolute;left:12px;right:12px;top:25px;
- height:55px;border-left:3px solid #ffffff40;
- border-right:3px solid #ffffff40;
+
+.status{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ padding:12px 16px;
+ cursor:pointer;
 }
-.table{
- position:absolute;bottom:40px;left:50%;
- transform:translateX(-50%);
- width:115px;height:28px;background:#704b36;
+
+.status:hover{
+ background:#f5f5f5;
+}
+
+.ring{
+ padding:3px;
+ border:3px solid #20bd72;
  border-radius:50%;
- box-shadow:0 20px 0 -10px #503724;
+ flex-shrink:0;
 }
-.table:after{
- content:"";position:absolute;left:10px;top:15px;
- width:7px;height:45px;background:#503724;
- box-shadow:88px 0 #503724;
+
+.avatar{
+ width:53px;
+ height:53px;
+ border-radius:50%;
+ object-fit:cover;
+ display:block;
 }
-.plant{
- position:absolute;bottom:115px;left:35px;font-size:65px;
- filter:drop-shadow(0 5px 3px #0002);
+
+.info{
+ flex:1;
 }
-.lamp{
- position:absolute;bottom:125px;right:45px;font-size:65px;
+
+.info h4{
+ font-size:15px;
+ font-weight:500;
 }
-.picture{
- position:absolute;top:45px;left:45px;
- width:85px;height:85px;background:#fff;
- border:7px solid white;box-shadow:0 3px 10px #0002;
- display:grid;place-items:center;font-size:42px;
+
+.info p{
+ font-size:12px;
+ color:#888;
+ margin-top:5px;
 }
-.room.dark .wall{background:#343544}
-.room.dark .floor{filter:brightness(.5)}
-.room.dark:after{
- content:"";position:absolute;inset:0;
- background:#15172c66;pointer-events:none;
+
+.add-btn{
+ background:#075e54;
+ color:white;
+ border:0;
+ padding:10px 14px;
+ border-radius:20px;
+ cursor:pointer;
+ font-size:13px;
 }
-.room.dark .window{background:linear-gradient(135deg,#192e54,#536a9b)}
-.room.dark .sofa{filter:brightness(.7)}
-.controls h3{font-size:16px;margin-bottom:15px}
-.section{margin-bottom:24px}
-.colors{display:flex;gap:10px;flex-wrap:wrap}
-.color{
- width:35px;height:35px;border-radius:50%;
- border:3px solid white;outline:1px solid #ccc;
+
+#fileInput{
+ display:none;
 }
-.color.selected{outline:2px solid #292923}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.option{
- padding:13px 5px;background:#f1eee8;border-radius:10px;
- font-size:12px;transition:.2s;
+
+.empty{
+ padding:20px;
+ color:#999;
+ text-align:center;
 }
-.option.active{background:#292923;color:white}
-.range{width:100%;accent-color:#a66f4b}
-.action{
- width:100%;padding:13px;border-radius:10px;
- background:#292923;color:white;margin-top:8px;
+
+/* STATUS VIEWER */
+
+.viewer{
+ position:absolute;
+ inset:0;
+ background:#111;
+ z-index:10;
+ display:none;
+ color:white;
 }
-.action.light{background:#eeeae3;color:#292923}
-.status{font-size:11px;color:#888;margin-top:12px;text-align:center}
-@media(max-width:750px){
- .layout{grid-template-columns:1fr}
- .room{height:420px}
+
+.progress{
+ display:flex;
+ gap:4px;
+ padding:12px 10px;
+}
+
+.progress span{
+ flex:1;
+ height:3px;
+ background:#ffffff55;
+ border-radius:10px;
+}
+
+.progress span.done{
+ background:white;
+}
+
+.viewer-head{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:10px 15px;
+ height:65px;
+}
+
+.viewer-head .avatar{
+ width:40px;
+ height:40px;
+}
+
+.viewer-head small{
+ color:#ccc;
+ display:block;
+ margin-top:4px;
+}
+
+.close{
+ margin-left:auto;
+ font-size:28px;
+ cursor:pointer;
+}
+
+/* IMAGE */
+
+.story{
+ height:calc(100% - 165px);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ background:#111;
+}
+
+.story img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.nav{
+ position:absolute;
+ top:0;
+ bottom:0;
+ width:35%;
+ cursor:pointer;
+ z-index:2;
+}
+
+.prev{
+ left:0;
+}
+
+.next{
+ right:0;
+}
+
+/* LIKE */
+
+.actions{
+ position:absolute;
+ bottom:20px;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:25px;
+}
+
+.like{
+ background:#ffffff18;
+ border:1px solid #ffffff66;
+ border-radius:30px;
+ padding:12px 25px;
+ color:white;
+ font-size:17px;
+ cursor:pointer;
+}
+
+.like.liked{
+ background:#e91e63;
+ border-color:#e91e63;
+}
+
+.heart{
+ position:absolute;
+ z-index:5;
+ font-size:100px;
+ animation:pop .7s ease forwards;
+ pointer-events:none;
+}
+
+@keyframes pop{
+ 0%{transform:scale(0);opacity:0}
+ 50%{transform:scale(1.5);opacity:1}
+ 100%{transform:scale(1);opacity:0}
+}
+
+@media(max-width:450px){
+ body{background:white}
+ .phone{
+  width:100%;
+  height:100dvh;
+  max-height:none;
+  border-radius:0;
+ }
 }
 </style>
 </head>
+
 <body>
-<div class="app">
-<header>
- <div>
-  <div class="logo">ROOM<span>IFY.</span></div>
-  <p>YOUR SPACE. YOUR STYLE.</p>
- </div>
- <span class="tag">✦ DESIGN STUDIO</span>
-</header>
 
-<h1>Design Your Dream Room</h1>
-<p class="sub">Customize your space with just one click.</p>
+<div class="phone">
 
-<div class="layout">
- <div class="room-card">
-  <div class="room" id="room">
-   <div class="wall" id="wall"></div>
-   <div class="window"></div>
-   <div class="picture" id="picture">🌄</div>
-   <div class="plant">🪴</div>
-   <div class="lamp" id="lamp">💡</div>
-   <div class="rug"></div>
-   <div class="sofa" id="sofa"></div>
-   <div class="table"></div>
-   <div class="floor"></div>
-  </div>
+<!-- HEADER -->
+
+<div class="header">
+
+ <div class="top">
+  <strong>WhatsApp</strong>
+  <span>⌕　⋮</span>
  </div>
 
- <div class="controls">
-  <div class="section">
-   <h3>🎨 Wall Colors</h3>
-   <div class="colors">
-    <button class="color selected" style="background:#e6d5bf" data-color="#e6d5bf"></button>
-    <button class="color" style="background:#c8d9cc" data-color="#c8d9cc"></button>
-    <button class="color" style="background:#d6c3e6" data-color="#d6c3e6"></button>
-    <button class="color" style="background:#d5dce9" data-color="#d5dce9"></button>
-    <button class="color" style="background:#edc7bd" data-color="#edc7bd"></button>
-    <button class="color" style="background:#b5b1a5" data-color="#b5b1a5"></button>
-   </div>
-  </div>
-
-  <div class="section">
-   <h3>🛋️ Sofa Style</h3>
-   <div class="options" id="sofas">
-    <button class="option active" data-color="#9a7460">Classic</button>
-    <button class="option" data-color="#657d74">Modern</button>
-    <button class="option" data-color="#827a9b">Luxury</button>
-    <button class="option" data-color="#bd8b65">Vintage</button>
-   </div>
-  </div>
-
-  <div class="section">
-   <h3>🖼️ Wall Art</h3>
-   <div class="options" id="arts">
-    <button class="option active">🌄 Nature</button>
-    <button class="option">🌸 Flowers</button>
-    <button class="option">🌌 Galaxy</button>
-    <button class="option">🎨 Abstract</button>
-   </div>
-  </div>
-
-  <div class="section">
-   <h3>☀️ Room Lighting</h3>
-   <input type="range" min="30" max="130" value="100" class="range" id="light">
-  </div>
-
-  <div class="section">
-   <h3>🌙 Day / Night</h3>
-   <div class="options">
-    <button class="option active" id="day">☀️ Day Mode</button>
-    <button class="option" id="night">🌙 Night Mode</button>
-   </div>
-  </div>
-
-  <button class="action" id="random">✨ Surprise Me</button>
-  <button class="action light" id="reset">↻ Reset Room</button>
-  <p class="status" id="status">Your dream room is ready!</p>
+ <div class="tabs">
+  <span onclick="setTab(this)">Chats</span>
+  <span class="active" onclick="setTab(this)">Updates</span>
+  <span onclick="setTab(this)">Calls</span>
  </div>
+
 </div>
+
+<!-- STATUS LIST -->
+
+<div class="content">
+
+ <div class="section-title">Status</div>
+
+ <div class="status" onclick="openMyStatus()">
+
+  <div class="ring">
+   <img class="avatar" id="myAvatar"
+   src="code.jpeg">
+  </div>
+
+  <div class="info">
+   <h4>My Status</h4>
+   <p>Tap to add status</p>
+  </div>
+
+  <label class="add-btn" for="fileInput"
+  onclick="event.stopPropagation()">+ Add</label>
+
+  <input type="file" id="fileInput"
+  accept="image/*" onchange="addStatus(event)">
+
+ </div>
+
+ <div class="section-title">RECENT UPDATES</div>
+
+ <div id="statusList"></div>
+
+</div>
+
+<!-- FULL SCREEN STATUS -->
+
+<div class="viewer" id="viewer">
+
+ <div class="progress" id="progress"></div>
+
+ <div class="viewer-head">
+
+  <img class="avatar" id="viewAvatar" src="">
+
+  <div>
+   <h4 id="viewName">Name</h4>
+   <small id="viewTime">Today</small>
+  </div>
+
+  <span class="close" onclick="closeStory()">×</span>
+
+ </div>
+
+ <div class="story" id="story">
+
+  <img id="storyImage" src="" alt="Status">
+
+  <div class="nav prev" onclick="previousStory()"></div>
+  <div class="nav next" onclick="nextStory()"></div>
+
+ </div>
+
+ <div class="actions">
+
+  <button class="like" id="likeBtn" onclick="toggleLike()">
+   ♡ Like
+  </button>
+
+  <button class="like" onclick="nextStory()">
+   Next →
+  </button>
+
+ </div>
+
+</div>
+
 </div>
 
 <script>
-const wall=document.getElementById('wall');
-const room=document.getElementById('room');
-const sofa=document.getElementById('sofa');
-const picture=document.getElementById('picture');
-const lamp=document.getElementById('lamp');
-const status=document.getElementById('status');
 
-document.querySelectorAll('.color').forEach(btn=>{
- btn.onclick=()=>{
-  wall.style.background=btn.dataset.color;
-  document.querySelectorAll('.color').forEach(b=>b.classList.remove('selected'));
-  btn.classList.add('selected');
-  status.textContent='Wall color updated successfully!';
- };
-});
+/* STATUS DATA */
 
-document.querySelectorAll('#sofas .option').forEach(btn=>{
- btn.onclick=()=>{
-  sofa.style.background=btn.dataset.color;
-  select(btn,'#sofas');
-  status.textContent='New sofa style applied!';
- };
-});
+let statuses=[
 
-document.querySelectorAll('#arts .option').forEach(btn=>{
- btn.onclick=()=>{
-  picture.textContent=btn.textContent.split(' ')[0];
-  select(btn,'#arts');
-  status.textContent='Wall art changed!';
- };
-});
+ {
+  name:"Priya",
+  avatar:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200",
+  image:"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900",
+  time:"2 minutes ago",
+  liked:false
+ },
 
-function select(btn,parent){
- document.querySelectorAll(parent+' .option').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
+ {
+  name:"Rahul",
+  avatar:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+  image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
+  time:"15 minutes ago",
+  liked:false
+ },
+
+ {
+  name:"Neha",
+  avatar:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200",
+  image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900",
+  time:"30 minutes ago",
+  liked:false
+ },
+
+ {
+  name:"Aman",
+  avatar:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200",
+  image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900",
+  time:"1 hour ago",
+  liked:false
+ }
+
+];
+
+let current=0;
+let myStatusImage=null;
+
+/* RENDER STATUS */
+
+function renderList(){
+
+ let list=document.getElementById("statusList");
+
+ list.innerHTML="";
+
+ statuses.forEach((s,i)=>{
+
+  list.innerHTML+=`
+
+   <div class="status" onclick="openStory(${i})">
+
+    <div class="ring">
+
+     <img class="avatar" src="${s.avatar}">
+
+    </div>
+
+    <div class="info">
+
+     <h4>${s.name}</h4>
+     <p>${s.time}</p>
+
+    </div>
+
+    <span style="color:#e91e63">
+     ${s.liked?"♥":""}
+    </span>
+
+   </div>
+
+  `;
+
+ });
+
 }
 
-document.getElementById('light').oninput=e=>{
- room.style.filter=`brightness(${e.target.value/100})`;
-};
+/* OPEN STATUS */
 
-document.getElementById('day').onclick=()=>{
- room.classList.remove('dark');
- select(document.getElementById('day'),'.options');
- status.textContent='Day mode activated ☀️';
-};
-document.getElementById('night').onclick=()=>{
- room.classList.add('dark');
- select(document.getElementById('night'),'.options');
- status.textContent='Night mode activated 🌙';
-};
+function openStory(index){
 
-document.getElementById('random').onclick=()=>{
- const colors=['#e6d5bf','#c8d9cc','#d6c3e6','#d5dce9','#edc7bd'];
- const sofas=['#9a7460','#657d74','#827a9b','#bd8b65'];
- wall.style.background=colors[Math.floor(Math.random()*colors.length)];
- sofa.style.background=sofas[Math.floor(Math.random()*sofas.length)];
- picture.textContent=['🌄','🌸','🌌','🎨'][Math.floor(Math.random()*4)];
- status.textContent='✨ Surprise design generated!';
-};
+ current=index;
 
-document.getElementById('reset').onclick=()=>{
- wall.style.background='#e6d5bf';
- sofa.style.background='#9a7460';
- picture.textContent='🌄';
- room.classList.remove('dark');
- room.style.filter='brightness(1)';
- document.getElementById('light').value=100;
- status.textContent='Room restored to original design!';
-};
+ document.getElementById("viewer").style.display="block";
+
+ showStory();
+
+}
+
+/* SHOW STATUS */
+
+function showStory(){
+
+ let s=statuses[current];
+
+ document.getElementById("viewName").innerText=s.name;
+
+ document.getElementById("viewAvatar").src=s.avatar;
+
+ document.getElementById("viewTime").innerText=s.time;
+
+ document.getElementById("storyImage").src=s.image;
+
+ let btn=document.getElementById("likeBtn");
+
+ btn.innerText=s.liked?"♥ Liked":"♡ Like";
+
+ btn.classList.toggle("liked",s.liked);
+
+ let progress=document.getElementById("progress");
+
+ progress.innerHTML="";
+
+ statuses.forEach((_,i)=>{
+
+  let bar=document.createElement("span");
+
+  if(i<=current){
+   bar.classList.add("done");
+  }
+
+  progress.appendChild(bar);
+
+ });
+
+}
+
+/* LIKE SYSTEM */
+
+function toggleLike(){
+
+ let s=statuses[current];
+
+ s.liked=!s.liked;
+
+ showStory();
+
+ renderList();
+
+ if(s.liked){
+
+  let heart=document.createElement("div");
+
+  heart.className="heart";
+
+  heart.innerText="❤️";
+
+  document.getElementById("story").appendChild(heart);
+
+  setTimeout(()=>heart.remove(),700);
+
+ }
+
+}
+
+/* NEXT */
+
+function nextStory(){
+
+ if(current<statuses.length-1){
+
+  current++;
+
+  showStory();
+
+ }else{
+
+  closeStory();
+
+ }
+
+}
+
+/* PREVIOUS */
+
+function previousStory(){
+
+ if(current>0){
+
+  current--;
+
+  showStory();
+
+ }
+
+}
+
+/* CLOSE */
+
+function closeStory(){
+
+ document.getElementById("viewer").style.display="none";
+
+}
+
+/* ADD YOUR OWN IMAGE */
+
+function addStatus(event){
+
+ let file=event.target.files[0];
+
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image!");
+  return;
+ }
+
+ let url=URL.createObjectURL(file);
+
+ let newStatus={
+
+  name:"My Status",
+
+  avatar:url,
+
+  image:url,
+
+  time:"Just now",
+
+  liked:false
+
+ };
+
+ statuses.unshift(newStatus);
+
+ document.getElementById("myAvatar").src=url;
+
+ renderList();
+
+ openStory(0);
+
+ event.target.value="";
+
+}
+
+/* OPEN MY STATUS */
+
+function openMyStatus(){
+
+ if(myStatusImage){
+
+  openStory(0);
+
+ }else{
+
+  document.getElementById("fileInput").click();
+
+ }
+
+}
+
+/* TABS */
+
+function setTab(element){
+
+ document.querySelectorAll(".tabs span").forEach(tab=>{
+
+  tab.classList.remove("active");
+
+ });
+
+ element.classList.add("active");
+
+}
+
+renderList();
+
 </script>
+
 </body>
 </html>
