@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Maker Game</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #fff5f7 0%, #ffe8f0 40%, #e8f4ff 100%);
+      min-height: 100vh;
+      color: #4a3f35;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      color: #e85a71;
+      text-shadow: 3px 3px 0 #ffd6e0;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: #8b6f6f;
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* Cake Area */
+    .cake-area {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 15px 40px rgba(232, 90, 113, 0.12);
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .order-box {
+      background: #fff0f3;
+      border: 2px dashed #e85a71;
+      border-radius: 16px;
+      padding: 14px 22px;
+      margin-bottom: 25px;
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .order-box h3 {
+      color: #e85a71;
+      margin-bottom: 6px;
+    }
+
+    .score {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: #ffd166;
+      color: #5c3d00;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(255, 209, 102, 0.4);
+    }
+
+    .cake-plate {
+      width: 320px;
+      height: 30px;
+      background: linear-gradient(to bottom, #f0e6d8, #d9c9b0);
+      border-radius: 50%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cake-stack {
+      position: relative;
+      width: 280px;
+      height: 320px;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      margin-bottom: -15px;
+    }
+
+    .layer {
+      width: 100%;
+      height: 55px;
+      border-radius: 12px 12px 8px 8px;
+      position: relative;
+      margin-bottom: -8px;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .layer:hover {
+      transform: scale(1.02);
+    }
+
+    .layer.chocolate { background: linear-gradient(to bottom, #5c3317, #3d2210); }
+    .layer.vanilla   { background: linear-gradient(to bottom, #f5e8c7, #e8d5a3); }
+    .layer.strawberry{ background: linear-gradient(to bottom, #ff8fab, #e85a71); }
+    .layer.redvelvet { background: linear-gradient(to bottom, #c41e3a, #8b0000); }
+    .layer.lemon     { background: linear-gradient(to bottom, #fff3b0, #ffe066); }
+
+    .frosting {
+      position: absolute;
+      top: -18px;
+      left: 0;
+      right: 0;
+      height: 28px;
+      border-radius: 50% 50% 8px 8px;
+      z-index: 5;
+    }
+
+    .frosting.pink     { background: #ff9ebb; }
+    .frosting.white   { background: #fff5f7; }
+    .frosting.chocolate{ background: #5c3317; }
+    .frosting.blue    { background: #a0d2ff; }
+    .frosting.mint    { background: #98e4d2; }
+    .frosting.lavender{ background: #d4b8ff; }
+
+    .topping {
+      position: absolute;
+      font-size: 28px;
+      cursor: grab;
+      z-index: 20;
+      user-select: none;
+      transition: transform 0.15s;
+    }
+
+    .topping:active {
+      cursor: grabbing;
+      transform: scale(1.2);
+    }
+
+    .sprinkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .sprinkle {
+      position: absolute;
+      width: 6px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    /* Controls */
+    .controls {
+      background: white;
+      border-radius: 24px;
+      padding: 25px;
+      box-shadow: 0 15px 40px rgba(232, 90, 113, 0.12);
+    }
+
+    .controls h2 {
+      font-size: 1.4rem;
+      color: #e85a71;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #8b6f6f;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn.flavor { background: #fff0f3; color: #e85a71; }
+    .btn.frost  { background: #e8f4ff; color: #3a7bd5; }
+    .btn.top    { background: #f0fff4; color: #2d9c6f; }
+    .btn.action { background: #ffd166; color: #5c3d00; }
+    .btn.danger { background: #ffe0e0; color: #c41e3a; }
+
+    .btn.full {
+      grid-column: 1 / -1;
+      padding: 14px;
+      font-size: 1.05rem;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      min-height: 28px;
+      color: #e85a71;
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+      .cake-area {
+        min-height: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cake Maker</h1>
+      <p class="subtitle">Build the perfect cake for your customers!</p>
+    </header>
+
+    <div class="game-layout">
+      <!-- Cake Preview -->
+      <div class="cake-area">
+        <div class="score">Score: <span id="score">0</span></div>
+
+        <div class="order-box">
+          <h3>Customer Order</h3>
+          <p id="order-text">Click "New Order" to start!</p>
+        </div>
+
+        <div class="cake-stack" id="cake-stack">
+          <!-- Layers will be added here -->
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <h2>Kitchen Tools</h2>
+
+        <div class="section">
+          <div class="section-title">Add Layer</div>
+          <div class="btn-grid">
+            <button class="btn flavor" onclick="addLayer('chocolate')">Chocolate</button>
+            <button class="btn flavor" onclick="addLayer('vanilla')">Vanilla</button>
+            <button class="btn flavor" onclick="addLayer('strawberry')">Strawberry</button>
+            <button class="btn flavor" onclick="addLayer('redvelvet')">Red Velvet</button>
+            <button class="btn flavor" onclick="addLayer('lemon')">Lemon</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Frosting Color</div>
+          <div class="btn-grid">
+            <button class="btn frost" onclick="setFrosting('pink')">Pink</button>
+            <button class="btn frost" onclick="setFrosting('white')">White</button>
+            <button class="btn frost" onclick="setFrosting('chocolate')">Choco</button>
+            <button class="btn frost" onclick="setFrosting('blue')">Blue</button>
+            <button class="btn frost" onclick="setFrosting('mint')">Mint</button>
+            <button class="btn frost" onclick="setFrosting('lavender')">Lavender</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Toppings</div>
+          <div class="btn-grid">
+            <button class="btn top" onclick="addTopping('🍒')">Cherry</button>
+            <button class="btn top" onclick="addTopping('🕯️')">Candle</button>
+            <button class="btn top" onclick="addTopping('🍓')">Strawberry</button>
+            <button class="btn top" onclick="addTopping('🍫')">Choco Chip</button>
+            <button class="btn top" onclick="addSprinkles()">Sprinkles</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="btn-grid">
+            <button class="btn action full" onclick="newOrder()">New Order</button>
+            <button class="btn action full" onclick="serveCake()">Serve Cake!</button>
+            <button class="btn danger full" onclick="clearCake()">Clear Cake</button>
+          </div>
+        </div>
+
+        <div class="message" id="message"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Game State
+    let layers = [];
+    let frosting = 'pink';
+    let toppings = [];
+    let score = 0;
+    let currentOrder = null;
+
+    const cakeStack = document.getElementById('cake-stack');
+    const orderText = document.getElementById('order-text');
+    const messageEl = document.getElementById('message');
+    const scoreEl = document.getElementById('score');
+
+    // Orders database
+    const possibleOrders = [
+      { layers: 2, flavors: ['chocolate', 'vanilla'], frosting: 'pink', toppings: ['🍒', '🕯️'] },
+      { layers: 3, flavors: ['strawberry', 'vanilla', 'strawberry'], frosting: 'white', toppings: ['🍓'] },
+      { layers: 1, flavors: ['redvelvet'], frosting: 'chocolate', toppings: ['🕯️', '🕯️', '🕯️'] },
+      { layers: 2, flavors: ['lemon', 'vanilla'], frosting: 'mint', toppings: ['🍒'] },
+      { layers: 3, flavors: ['chocolate', 'chocolate', 'vanilla'], frosting: 'blue', toppings: ['🍫', '🍫'] },
+      { layers: 2, flavors: ['strawberry', 'redvelvet'], frosting: 'lavender', toppings: ['🍓', '🕯️'] },
+    ];
+
+    function renderCake() {
+      cakeStack.innerHTML = '';
+
+      // Draw layers from bottom to top
+      layers.forEach((flavor, index) => {
+        const layer = document.createElement('div');
+        layer.className = `layer ${flavor}`;
+        layer.style.width = `${280 - index * 12}px`; // Slightly smaller higher layers
+        layer.style.zIndex = index + 1;
+
+        // Frosting only on the top layer
+        if (index === layers.length - 1) {
+          const frost = document.createElement('div');
+          frost.className = `frosting ${frosting}`;
+          layer.appendChild(frost);
+        }
+
+        cakeStack.appendChild(layer);
+      });
+
+      // Add toppings
+      toppings.forEach((t, i) => {
+        const el = document.createElement('div');
+        el.className = 'topping';
+        el.textContent = t.emoji;
+        el.style.left = t.x + 'px';
+        el.style.top = t.y + 'px';
+        el.dataset.index = i;
+
+        // Make draggable
+        el.addEventListener('mousedown', startDrag);
+        el.addEventListener('touchstart', startDrag, { passive: false });
+
+        cakeStack.appendChild(el);
+      });
+    }
+
+    function addLayer(flavor) {
+      if (layers.length >= 5) {
+        showMessage("Maximum 5 layers!");
+        return;
+      }
+      layers.push(flavor);
+      renderCake();
+      showMessage(`Added ${flavor} layer!`);
+    }
+
+    function setFrosting(color) {
+      frosting = color;
+      renderCake();
+      showMessage(`Frosting changed to ${color}!`);
+    }
+
+    function addTopping(emoji) {
+      if (layers.length === 0) {
+        showMessage("Add a layer first!");
+        return;
+      }
+      const x = 40 + Math.random() * 180;
+      const y = 20 + Math.random() * 80;
+      toppings.push({ emoji, x, y });
+      renderCake();
+    }
+
+    function addSprinkles() {
+      if (layers.length === 0) return;
+      // Visual only - we just show a message
+      showMessage("✨ Sprinkles added!");
+      // Could enhance later with actual particles
+    }
+
+    function clearCake() {
+      layers = [];
+      toppings = [];
+      frosting = 'pink';
+      renderCake();
+      showMessage("Cake cleared!");
+    }
+
+    function newOrder() {
+      currentOrder = possibleOrders[Math.floor(Math.random() * possibleOrders.length)];
+      const flavorText = currentOrder.flavors.join(' + ');
+      orderText.innerHTML = `
+        <strong>${currentOrder.layers} layers</strong><br>
+        Flavors: ${flavorText}<br>
+        Frosting: ${currentOrder.frosting}<br>
+        Toppings: ${currentOrder.toppings.join(' ')}
+      `;
+      clearCake();
+      showMessage("New order received! Build it!");
+    }
+
+    function serveCake() {
+      if (!currentOrder) {
+        showMessage("Get a new order first!");
+        return;
+      }
+      if (layers.length === 0) {
+        showMessage("You need to make a cake!");
+        return;
+      }
+
+      let points = 0;
+      let feedback = [];
+
+      // Check layers count
+      if (layers.length === currentOrder.layers) {
+        points += 20;
+        feedback.push("Perfect layer count!");
+      } else {
+        feedback.push("Wrong number of layers");
+      }
+
+      // Check frosting
+      if (frosting === currentOrder.frosting) {
+        points += 25;
+        feedback.push("Frosting matches!");
+      }
+
+      // Simple topping check
+      const playerToppings = toppings.map(t => t.emoji);
+      let toppingMatches = 0;
+      currentOrder.toppings.forEach(needed => {
+        if (playerToppings.includes(needed)) toppingMatches++;
+      });
+      points += toppingMatches * 15;
+
+      if (points >= 40) {
+        score += points;
+        scoreEl.textContent = score;
+        showMessage(`Great job! +${points} points 🎉`);
+      } else {
+        showMessage(`Nice try! +${points} points. Keep practicing!`);
+      }
+
+      // Clear for next
+      setTimeout(() => {
+        currentOrder = null;
+        orderText.textContent = "Click New Order for the next customer!";
+      }, 2500);
+    }
+
+    function showMessage(text) {
+      messageEl.textContent = text;
+      setTimeout(() => {
+        if (messageEl.textContent === text) messageEl.textContent = '';
+      }, 2500);
+    }
+
+    // Dragging logic
+    let dragged = null;
+    let offsetX, offsetY;
+
+    function startDrag(e) {
+      e.preventDefault();
+      dragged = e.target;
+      const rect = dragged.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      offsetX = clientX - rect.left;
+      offsetY = clientY - rect.top;
+
+      document.addEventListener('mousemove', onDrag);
+      document.addEventListener('mouseup', stopDrag);
+      document.addEventListener('touchmove', onDrag, { passive: false });
+      document.addEventListener('touchend', stopDrag);
+    }
+
+    function onDrag(e) {
+      if (!dragged) return;
+      e.preventDefault();
+      const stackRect = cakeStack.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+      let x = clientX - stackRect.left - offsetX;
+      let y = clientY - stackRect.top - offsetY;
+
+      // Keep inside cake roughly
+      x = Math.max(10, Math.min(x, 230));
+      y = Math.max(5, Math.min(y, 250));
+
+      dragged.style.left = x + 'px';
+      dragged.style.top = y + 'px';
+
+      // Update state
+      const idx = parseInt(dragged.dataset.index);
+      toppings[idx].x = x;
+      toppings[idx].y = y;
+    }
+
+    function stopDrag() {
+      dragged = null;
+      document.removeEventListener('mousemove', onDrag);
+      document.removeEventListener('mouseup', stopDrag);
+      document.removeEventListener('touchmove', onDrag);
+      document.removeEventListener('touchend', stopDrag);
+    }
+
+    // Start with a sample cake
+    addLayer('vanilla');
+    addLayer('chocolate');
+    setFrosting('pink');
+    addTopping('🍒');
+    addTopping('🕯️');
+  </script>
+</body>
+</html>

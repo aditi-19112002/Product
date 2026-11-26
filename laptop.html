@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows Black & White Simulator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#000;color:#fff;height:100vh;overflow:hidden;
+}
+#desktop{
+ height:100vh;position:relative;
+ background:radial-gradient(circle at center,#292929,#080808 65%,#000);
+}
+.top{
+ padding:25px 35px;display:flex;
+ justify-content:space-between;align-items:center;
+}
+.top h2{letter-spacing:3px;font-size:19px}
+.top span{color:#aaa;font-size:12px}
+.icons{
+ position:absolute;top:110px;left:35px;
+ display:grid;gap:25px;
+}
+.icons div{font-size:13px;color:#ddd;text-align:center;width:75px}
+.icons b{font-size:30px;display:block;margin-bottom:8px}
+.logo{
+ position:absolute;top:45%;left:50%;
+ transform:translate(-50%,-50%);
+ display:grid;grid-template-columns:65px 65px;gap:6px;
+}
+.logo span{height:65px;background:white}
+.taskbar{
+ position:absolute;bottom:0;width:100%;height:70px;
+ background:#fff;color:#000;
+ display:flex;align-items:center;justify-content:center;gap:22px;
+}
+.taskbar button{
+ border:0;background:#eee;border-radius:10px;
+ padding:10px 14px;font-size:22px;cursor:pointer;
+}
+.taskbar button:hover{background:#ccc}
+.clock{position:absolute;right:25px;font-size:12px;text-align:right}
+.panel{
+ display:none;position:absolute;bottom:85px;left:50%;
+ transform:translateX(-50%);width:320px;
+ max-width:90%;background:white;color:black;
+ border-radius:18px;padding:23px;
+ box-shadow:0 15px 50px #ffffff22;
+}
+.panel h3{margin-bottom:17px}
+.panel button{
+ width:100%;padding:14px;margin:5px 0;
+ border:1px solid #ddd;border-radius:9px;
+ background:#f5f5f5;color:#000;font-weight:bold;
+ cursor:pointer;text-align:left;
+}
+.panel button:hover{background:#000;color:white}
+#overlay{
+ display:none;position:fixed;inset:0;
+ background:#000;z-index:10;
+ align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+}
+#overlay h1{font-size:35px;letter-spacing:2px}
+#overlay p{color:#999;margin-top:15px}
+.spinner{
+ width:40px;height:40px;border:3px solid #444;
+ border-top-color:white;border-radius:50%;
+ animation:spin 1s linear infinite;margin-bottom:30px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+#lock{
+ display:none;position:fixed;inset:0;z-index:15;
+ background:linear-gradient(135deg,#000,#292929,#080808);
+ align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+}
+#lock h1{font-size:80px;font-weight:300}
+#lock p{color:#aaa;margin-top:12px}
+#lock button{
+ margin-top:30px;padding:13px 35px;
+ background:white;color:black;border:0;border-radius:30px;
+ cursor:pointer;font-weight:bold;
+}
+#sleep{
+ display:none;position:fixed;inset:0;
+ background:#000;z-index:20;
+}
+#sleep p{position:absolute;bottom:35px;width:100%;
+ text-align:center;color:#555}
+#notice{
+ display:none;position:fixed;top:25px;left:50%;
+ transform:translateX(-50%);background:white;color:black;
+ padding:15px 25px;border-radius:10px;z-index:30;
+}
+</style>
+</head>
+<body>
+
+<div id="desktop">
+ <div class="top">
+  <h2>WINDOWS 11</h2>
+  <span>BLACK / WHITE EDITION</span>
+ </div>
+
+ <div class="icons">
+  <div><b>▣</b>My Computer</div>
+  <div><b>▤</b>Files</div>
+  <div><b>◉</b>Browser</div>
+  <div><b>▧</b>Recycle Bin</div>
+ </div>
+
+ <div class="logo">
+  <span></span><span></span>
+  <span></span><span></span>
+ </div>
+
+ <div class="taskbar">
+  <button onclick="togglePanel()">⊞</button>
+  <button onclick="notify('Search opened')">⌕</button>
+  <button onclick="notify('File Explorer opened')">▤</button>
+  <button onclick="notify('Browser opened')">◉</button>
+  <button onclick="togglePanel()">⏻</button>
+  <div class="clock">
+   <div id="time"></div>
+   <div id="date"></div>
+  </div>
+ </div>
+
+ <div class="panel" id="panel">
+  <h3>POWER OPTIONS</h3>
+  <button onclick="shutdown()">⏻ &nbsp; Shut Down</button>
+  <button onclick="restart()">↻ &nbsp; Restart</button>
+  <button onclick="sleepMode()">☾ &nbsp; Sleep</button>
+  <button onclick="lockScreen()">▣ &nbsp; Lock Screen</button>
+  <button onclick="screenshot()">▧ &nbsp; Screenshot</button>
+  <button onclick="restore()">⌂ &nbsp; Back to Desktop</button>
+ </div>
+</div>
+
+<div id="overlay">
+ <div class="spinner" id="spinner"></div>
+ <h1 id="powerTitle">Shutting down...</h1>
+ <p id="powerText">Please wait</p>
+ <button id="back" onclick="restore()" style="display:none;margin-top:35px;padding:12px 25px;border:1px solid white;background:transparent;color:white;border-radius:8px;cursor:pointer">Return to Desktop</button>
+</div>
+
+<div id="lock">
+ <h1 id="lockTime">10:30</h1>
+ <p>BLACK & WHITE EDITION</p>
+ <button onclick="unlock()">UNLOCK</button>
+</div>
+
+<div id="sleep" onclick="wake()">
+ <p>CLICK ANYWHERE TO WAKE UP</p>
+</div>
+
+<div id="notice"></div>
+
+<script>
+const panel=document.getElementById("panel");
+let timer;
+
+function togglePanel(){
+ panel.style.display=panel.style.display==="block"?"none":"block";
+}
+
+function clock(){
+ let d=new Date();
+ let t=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+ document.getElementById("time").innerText=t;
+ document.getElementById("date").innerText=d.toLocaleDateString();
+ document.getElementById("lockTime").innerText=t;
+}
+clock();setInterval(clock,1000);
+
+function shutdown(){
+ panel.style.display="none";
+ clearTimeout(timer);
+ document.getElementById("overlay").style.display="flex";
+ document.getElementById("spinner").style.display="none";
+ document.getElementById("powerTitle").innerText="Shutting down";
+ document.getElementById("powerText").innerText="It's now safe to turn off your computer.";
+ document.getElementById("back").style.display="none";
+ timer=setTimeout(()=>{
+  document.getElementById("powerTitle").innerText="";
+  document.getElementById("powerText").innerText="";
+  document.getElementById("back").style.display="block";
+ },2500);
+}
+
+function restart(){
+ panel.style.display="none";
+ clearTimeout(timer);
+ document.getElementById("overlay").style.display="flex";
+ document.getElementById("spinner").style.display="block";
+ document.getElementById("powerTitle").innerText="Restarting";
+ document.getElementById("powerText").innerText="Please wait while Windows restarts...";
+ document.getElementById("back").style.display="none";
+ timer=setTimeout(()=>{
+  restore();notify("System restarted successfully");
+ },3500);
+}
+
+function sleepMode(){
+ panel.style.display="none";
+ document.getElementById("sleep").style.display="block";
+}
+function wake(){
+ document.getElementById("sleep").style.display="none";
+ notify("Welcome back");
+}
+function lockScreen(){
+ panel.style.display="none";
+ document.getElementById("lock").style.display="flex";
+}
+function unlock(){
+ document.getElementById("lock").style.display="none";
+ notify("Desktop unlocked");
+}
+function screenshot(){
+ panel.style.display="none";
+ notify("Screenshot captured! ✓");
+}
+function restore(){
+ clearTimeout(timer);
+ document.getElementById("overlay").style.display="none";
+ document.getElementById("sleep").style.display="none";
+ document.getElementById("lock").style.display="none";
+ document.getElementById("spinner").style.display="block";
+ document.getElementById("back").style.display="none";
+}
+function notify(msg){
+ let n=document.getElementById("notice");
+ n.innerText=msg;n.style.display="block";
+ setTimeout(()=>n. style.display="none",2000);
+}
+</script>
+</body>
+</html>
