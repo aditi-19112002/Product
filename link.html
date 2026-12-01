@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE - Jewellery Transformation</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Georgia,serif;
+background:#ddd;
+color:#333;
+overflow-x:hidden;
+}
+
+/* BORING SCREEN */
+#boring{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:#d4d4d4;
+font-family:Arial;
+}
+
+.old-box{
+background:#eee;
+padding:55px 35px;
+border:2px solid #aaa;
+width:90%;
+max-width:420px;
+box-shadow:5px 5px 0 #aaa;
+}
+
+.old-box h1{
+font-size:24px;
+color:#777;
+margin-bottom:20px;
+}
+
+.old-box p{color:#888;margin:15px}
+
+#timer{
+font-size:75px;
+font-weight:bold;
+color:#888;
+margin:20px;
+}
+
+.old-btn{
+background:#999;
+color:white;
+padding:14px 25px;
+border:0;
+cursor:not-allowed;
+font-size:13px;
+}
+
+.old-btn.ready{
+background:#333;
+cursor:pointer;
+}
+
+/* LUXURY WEBSITE */
+#luxury{
+display:none;
+background:#080807;
+color:#fff;
+min-height:100vh;
+opacity:0;
+transition:opacity 1.5s;
+}
+
+#luxury.show{opacity:1}
+
+nav{
+height:85px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 8%;
+border-bottom:1px solid #514020;
+}
+
+.logo{
+font-size:30px;
+letter-spacing:8px;
+color:#d7b56d;
+}
+
+nav a{
+color:#ddd;
+text-decoration:none;
+margin-left:25px;
+font-family:Arial;
+font-size:12px;
+letter-spacing:2px;
+}
+
+.hero{
+min-height:570px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:50px 20px;
+background:
+linear-gradient(#0008,#000b),
+url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1600')
+center/cover;
+}
+
+.hero-content{
+max-width:700px;
+animation:rise 1.5s ease;
+}
+
+.hero small{
+color:#e3bd77;
+letter-spacing:7px;
+font-family:Arial;
+}
+
+.hero h1{
+font-size:clamp(45px,8vw,90px);
+font-weight:normal;
+margin:25px 0;
+}
+
+.hero p{
+color:#ddd;
+font-size:17px;
+letter-spacing:2px;
+}
+
+.gold-btn{
+display:inline-block;
+margin-top:35px;
+padding:17px 35px;
+background:#c8a45c;
+color:#090909;
+border:1px solid #c8a45c;
+text-decoration:none;
+letter-spacing:3px;
+font-family:Arial;
+font-size:12px;
+transition:.4s;
+cursor:pointer;
+}
+
+.gold-btn:hover{
+background:transparent;
+color:#e5c783;
+transform:translateY(-5px);
+}
+
+.section{
+padding:90px 8%;
+text-align:center;
+}
+
+.section small{
+color:#d6b36b;
+letter-spacing:5px;
+}
+
+.section h2{
+font-size:45px;
+font-weight:normal;
+margin:20px 0 45px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.product{
+background:#15130f;
+text-align:left;
+overflow:hidden;
+transition:.5s;
+}
+
+.product:hover{
+transform:translateY(-12px);
+box-shadow:0 15px 40px #c39b4930;
+}
+
+.product img{
+width:100%;
+height:330px;
+object-fit:cover;
+transition:.7s;
+}
+
+.product:hover img{transform:scale(1.07)}
+
+.details{padding:25px}
+
+.details h3{
+font-size:23px;
+font-weight:normal;
+}
+
+.details p{
+color:#c6a968;
+margin-top:12px;
+font-family:Arial;
+}
+
+.story{
+background:#15130f;
+padding:85px 15%;
+text-align:center;
+}
+
+.story h2{
+font-size:45px;
+font-weight:normal;
+margin:20px;
+}
+
+.story p{
+color:#aaa;
+line-height:2;
+}
+
+footer{
+text-align:center;
+padding:35px;
+color:#b99b5c;
+letter-spacing:4px;
+border-top:1px solid #42351f;
+}
+
+@keyframes rise{
+from{opacity:0;transform:translateY(50px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:700px){
+nav{padding:0 5%}
+.logo{font-size:22px;letter-spacing:4px}
+nav a{margin-left:8px;font-size:9px}
+.products{grid-template-columns:1fr}
+.product img{height:300px}
+.section h2,.story h2{font-size:34px}
+.hero{min-height:500px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BORING WEBSITE -->
+<div id="boring">
+<div class="old-box">
+<h1>WELCOME TO JEWELLERY SHOP</h1>
+<p>Best Jewellery Collection</p>
+<p>Loading Website...</p>
+
+<div id="timer">5</div>
+
+<p id="message">Please Wait...</p>
+
+<button class="old-btn" id="openBtn" disabled>
+WAIT FOR IT...
+</button>
+</div>
+</div>
+
+<!-- LUXURY WEBSITE -->
+<div id="luxury">
+
+<nav>
+<div class="logo">L U X E.</div>
+<div>
+<a href="#home">HOME</a>
+<a href="#collection">COLLECTION</a>
+<a href="#story">ABOUT</a>
+</div>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<small>THE ART OF ELEGANCE</small>
+<h1>Jewellery That<br>Speaks Luxury.</h1>
+<p>Timeless Beauty. Extraordinary Craftsmanship.</p>
+<a href="#collection" class="gold-btn">EXPLORE COLLECTION</a>
+</div>
+</section>
+
+<section class="section" id="collection">
+<small>CURATED FOR YOU</small>
+<h2>The Royal Collection</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700" alt="Gold necklace">
+<div class="details">
+<h3>Royal Necklace</h3>
+<p>₹45,999</p>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700" alt="Diamond ring">
+<div class="details">
+<h3>Diamond Elegance</h3>
+<p>₹32,500</p>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700" alt="Luxury earrings">
+<div class="details">
+<h3>Golden Earrings</h3>
+<p>₹18,999</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="story" id="story">
+<small>OUR PHILOSOPHY</small>
+<h2>Elegance Never Fades.</h2>
+<p>
+Every piece tells a story of beauty, passion and craftsmanship.
+Discover jewellery designed to make every moment unforgettable.
+</p>
+<a href="#collection" class="gold-btn">DISCOVER MORE</a>
+</section>
+
+<footer>
+LUXE — WHERE BEAUTY MEETS ETERNITY
+</footer>
+
+</div>
+
+<script>
+let count = 5;
+
+const timer = document.getElementById("timer");
+const message = document.getElementById("message");
+const btn = document.getElementById("openBtn");
+
+let countdown = setInterval(()=>{
+count--;
+
+timer.innerText = count;
+
+if(count === 0){
+clearInterval(countdown);
+
+timer.innerText = "✓";
+message.innerText = "YOUR TRANSFORMATION IS READY";
+
+btn.innerText = "REVEAL THE LUXURY";
+btn.disabled = false;
+btn.classList.add("ready");
+}
+},1000);
+
+btn.addEventListener("click",()=>{
+if(btn.disabled) return;
+
+document.getElementById("boring").style.display="none";
+
+const luxury = document.getElementById("luxury");
+luxury.style.display="block";
+
+setTimeout(()=>{
+luxury.classList.add("show");
+},100);
+
+window.scrollTo(0,0);
+});
+</script>
+
+</body>
+</html>

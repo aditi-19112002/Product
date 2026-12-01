@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLOW BEAUTY | Tester vs Developer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#fff9f7;color:#29201f}
+nav{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:22px 7%;background:white;position:sticky;top:0;z-index:5;
+ border-bottom:1px solid #eee;
+}
+.logo{font-size:26px;font-weight:900;letter-spacing:3px;color:#b65c71}
+nav span{font-size:13px;letter-spacing:2px}
+.hero{
+ min-height:370px;padding:65px 8%;display:flex;
+ align-items:center;justify-content:space-between;
+ background:linear-gradient(110deg,#f5d6d8,#fcebe5);
+}
+.hero h1{font-size:55px;line-height:1.1;color:#653b43}
+.hero p{margin:17px 0;color:#75565b}
+.shop{
+ padding:13px 27px;background:#a64f65;color:white;
+ border:0;cursor:pointer;letter-spacing:1px
+}
+.hero img{width:220px;height:260px;object-fit:cover;border-radius:120px 120px 10px 10px}
+.section{padding:45px 7%}
+.section h2{text-align:center;font-size:30px;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{background:white;padding:12px;border:1px solid #eee;text-align:center}
+.product img{width:100%;height:210px;object-fit:cover}
+.product h3{margin:12px 0 6px}
+.product p{color:#b65c71;font-weight:bold}
+.product button{width:100%;padding:11px;margin-top:12px;background:#29201f;color:white;border:0;cursor:pointer}
+footer{text-align:center;background:#2c2022;color:white;padding:30px}
+#panel{
+ position:fixed;right:15px;bottom:15px;width:270px;
+ background:#171b28;color:white;padding:18px;border-radius:15px;
+ z-index:20;box-shadow:0 5px 30px #0004;
+}
+#panel h3{color:#ff8fa7;margin-bottom:10px}
+#panel button{
+ width:100%;padding:10px;margin:4px 0;border:0;
+ border-radius:6px;cursor:pointer;font-weight:bold;
+}
+.destroy{background:#f35a6c;color:white}
+.repair{background:#43c78d;color:#102b20}
+#message{font-size:12px;color:#ddd;margin-top:8px;min-height:28px}
+body.broken .hero{transform:rotate(-2deg);filter:grayscale(1)}
+body.broken .products{display:block}
+body.broken .product{margin:15px;transform:rotate(2deg)}
+body.broken nav{background:#222;color:red}
+body.broken .hero h1{font-size:22px;color:red}
+body.noimages img{visibility:hidden}
+body.overlap .hero h1{letter-spacing:-5px;transform:scale(1.5)}
+body.overlap .section{overflow:hidden}
+body.dark{background:#171717;color:white}
+body.dark .product,body.dark nav{background:#292929;color:white}
+body.broken .shop{pointer-events:none}
+body.cartbug .cart{color:red;transform:scale(2)}
+@media(max-width:700px){
+ .hero{flex-direction:column;gap:25px;text-align:center}
+ .hero h1{font-size:38px}
+ .products{grid-template-columns:repeat(2,1fr)}
+ #panel{width:220px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">GLOW.</div>
+ <span>HOME　 BEAUTY　 SKINCARE　 <span class="cart">🛍️ CART (<b id="count">0</b>)</span></span>
+</nav>
+
+<section class="hero">
+ <div>
+  <p>THE ART OF BEAUTY</p>
+  <h1>Beauty Begins<br>With You.</h1>
+  <p>Discover your perfect glow with our luxury collection.</p>
+  <button class="shop" onclick="alert('Welcome to Glow Beauty!')">SHOP NOW →</button>
+ </div>
+ <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500" alt="Makeup">
+</section>
+
+<section class="section">
+ <h2>Our Best Sellers</h2>
+ <div class="products">
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500" alt="Lipstick">
+   <h3>Luxury Lipstick</h3><p>₹599</p>
+   <button onclick="addCart()">ADD TO BAG</button>
+  </div>
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500" alt="Makeup">
+   <h3>Beauty Palette</h3><p>₹899</p>
+   <button onclick="addCart()">ADD TO BAG</button>
+  </div>
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500" alt="Cosmetics">
+   <h3>Glow Kit</h3><p>₹1,299</p>
+   <button onclick="addCart()">ADD TO BAG</button>
+  </div>
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=500" alt="Skincare">
+   <h3>Skin Care Set</h3><p>₹799</p>
+   <button onclick="addCart()">ADD TO BAG</button>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <h2>GLOW BEAUTY</h2>
+ <p>Feel Beautiful. Be Yourself.</p>
+</footer>
+
+<div id="panel">
+ <h3>🧪 QA TESTING LAB</h3>
+ <p style="font-size:12px;margin-bottom:10px">Tester: Destroy the website!</p>
+ <button class="destroy" onclick="destroy('broken')">💥 Break Layout</button>
+ <button class="destroy" onclick="destroy('noimages')">🖼️ Remove Images</button>
+ <button class="destroy" onclick="destroy('overlap')">⚠️ Text Overlap</button>
+ <button class="destroy" onclick="destroy('dark')">🎨 Corrupt Theme</button>
+ <button class="destroy" onclick="destroy('cartbug')">🛒 Break Cart</button>
+ <button class="repair" onclick="repair()">⚡ DEVELOPER: FIX ALL</button>
+ <div id="message">System: All tests passed. Website is live.</div>
+</div>
+
+<script>
+let cart=0;
+function addCart(){
+ cart++;
+ document.getElementById('count').innerText=cart;
+}
+function destroy(type){
+ document.body.classList.add(type);
+ document.getElementById('message').innerText=
+ "❌ BUG DETECTED: "+type.toUpperCase()+" | Website damaged!";
+}
+function repair(){
+ document.body.className='';
+ document.getElementById('message').innerText=
+ "✅ ALL BUGS FIXED! Website restored successfully.";
+}
+</script>
+</body>
+</html>

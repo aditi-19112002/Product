@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURELIA | Luxury Jewellery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#faf8f3;
+ color:#29231d;
+ font-family:Poppins,sans-serif;
+ overflow-x:hidden;
+}
+
+#intro{
+ position:fixed;
+ inset:0;
+ background:#17130f;
+ color:#d9bd83;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ z-index:999;
+ transition:1s;
+}
+
+#intro h1{
+ font-family:'Cormorant Garamond';
+ letter-spacing:10px;
+ font-size:42px;
+}
+
+#count{
+ font-size:100px;
+ font-family:'Cormorant Garamond';
+ margin-top:15px;
+}
+
+#intro p{
+ letter-spacing:5px;
+ font-size:10px;
+}
+
+#intro.hide{
+ opacity:0;
+ visibility:hidden;
+}
+
+header{
+ height:85px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 8%;
+ background:#fff;
+ border-bottom:1px solid #eee7d9;
+}
+
+.logo{
+ font-family:'Cormorant Garamond';
+ font-size:32px;
+ letter-spacing:5px;
+ color:#987342;
+}
+
+nav{
+ display:flex;
+ gap:30px;
+}
+
+nav a{
+ text-decoration:none;
+ color:#51483c;
+ font-size:12px;
+}
+
+.cart{
+ border:1px solid #c5a66e;
+ padding:10px 17px;
+ font-size:12px;
+}
+
+.hero{
+ min-height:570px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ padding:50px 9%;
+ gap:30px;
+}
+
+.hero h4{
+ color:#aa8957;
+ letter-spacing:5px;
+ font-size:11px;
+ margin-bottom:20px;
+}
+
+.hero h1{
+ font-family:'Cormorant Garamond';
+ font-size:75px;
+ line-height:1.02;
+ font-weight:500;
+}
+
+.hero h1 span{color:#b38e53}
+
+.hero p{
+ color:#81786d;
+ font-size:13px;
+ line-height:2;
+ margin:25px 0;
+ max-width:390px;
+}
+
+.btn{
+ display:inline-block;
+ background:#a9824d;
+ color:white;
+ padding:15px 30px;
+ text-decoration:none;
+ font-size:11px;
+ letter-spacing:2px;
+ border:none;
+ cursor:pointer;
+}
+
+.hero-img{
+ height:450px;
+ overflow:hidden;
+}
+
+.hero-img img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.section{
+ padding:70px 8%;
+ text-align:center;
+}
+
+.tag{
+ color:#a9824d;
+ font-size:10px;
+ letter-spacing:5px;
+}
+
+.section h2{
+ font-family:'Cormorant Garamond';
+ font-size:48px;
+ font-weight:500;
+ margin:12px 0 40px;
+}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:25px;
+}
+
+.product{
+ background:white;
+ text-align:left;
+ padding-bottom:22px;
+ transition:.4s;
+}
+
+.product:hover{
+ transform:translateY(-8px);
+}
+
+.product img{
+ width:100%;
+ height:320px;
+ object-fit:cover;
+}
+
+.product h3{
+ font-family:'Cormorant Garamond';
+ font-size:25px;
+ margin:18px 18px 5px;
+}
+
+.product p{
+ color:#a9824d;
+ font-size:13px;
+ margin:0 18px;
+}
+
+.product button{
+ margin:15px 18px 0;
+ padding:10px 20px;
+ background:transparent;
+ border:1px solid #b18d5a;
+ color:#987342;
+ cursor:pointer;
+}
+
+.banner{
+ margin:40px 8%;
+ padding:65px 20px;
+ background:#211b15;
+ color:#e1c28c;
+ text-align:center;
+}
+
+.banner h2{
+ font-family:'Cormorant Garamond';
+ font-size:48px;
+ font-weight:400;
+}
+
+.banner p{
+ font-size:12px;
+ margin:15px;
+ color:#c7b9a2;
+}
+
+footer{
+ background:#17130f;
+ color:#bcae96;
+ padding:35px;
+ text-align:center;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+@media(max-width:700px){
+ header{padding:15px 5%;height:auto}
+ nav{display:none}
+ .hero{grid-template-columns:1fr;padding:40px 6%}
+ .hero h1{font-size:55px}
+ .hero-img{height:350px}
+ .products{grid-template-columns:1fr}
+ .product img{height:380px}
+ .section h2{font-size:38px}
+ .banner h2{font-size:36px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- COUNTDOWN INTRO -->
+<div id="intro">
+ <h1>AURELIA</h1>
+ <div id="count">5</div>
+ <p>THE ART OF ELEGANCE</p>
+</div>
+
+<header>
+ <div class="logo">AURELIA.</div>
+ <nav>
+  <a href="#">HOME</a>
+  <a href="#collection">COLLECTION</a>
+  <a href="#about">ABOUT</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+ <div class="cart">BAG (<span id="cart">0</span>)</div>
+</header>
+
+<section class="hero">
+ <div>
+  <h4>TIMELESS LUXURY</h4>
+  <h1>Jewels That<br>Tell Your <span>Story.</span></h1>
+  <p>
+   Discover the beauty of handcrafted jewellery.
+   Every piece is designed to make your special
+   moments unforgettable.
+  </p>
+  <a href="#collection" class="btn">EXPLORE COLLECTION →</a>
+ </div>
+
+ <div class="hero-img">
+  <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=900">
+ </div>
+</section>
+
+<section class="section" id="collection">
+ <div class="tag">CURATED FOR YOU</div>
+ <h2>Our Signature Collection</h2>
+
+ <div class="products">
+
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700">
+   <h3>Royal Diamond Ring</h3>
+   <p>₹12,999</p>
+   <button onclick="addCart()">ADD TO BAG +</button>
+  </div>
+
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700">
+   <h3>Golden Necklace</h3>
+   <p>₹18,499</p>
+   <button onclick="addCart()">ADD TO BAG +</button>
+  </div>
+
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700">
+   <h3>Elegant Earrings</h3>
+   <p>₹8,999</p>
+   <button onclick="addCart()">ADD TO BAG +</button>
+  </div>
+
+ </div>
+</section>
+
+<section class="banner" id="about">
+ <h2>Elegance Never Goes Out of Style.</h2>
+ <p>CRAFTED WITH LOVE. WORN WITH CONFIDENCE.</p>
+ <a href="#collection" class="btn">DISCOVER MORE</a>
+</section>
+
+<footer id="contact">
+ AURELIA JEWELLERY
+ <p style="margin-top:12px">A LITTLE SPARKLE, A LOT OF LOVE.</p>
+ <p style="margin-top:15px">© 2026 AURELIA. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+let number = 5;
+const count = document.getElementById("count");
+const intro = document.getElementById("intro");
+
+let timer = setInterval(()=>{
+ number--;
+
+ if(number > 0){
+  count.innerText = number;
+ }else{
+  clearInterval(timer);
+  count.innerText = "✦";
+  setTimeout(()=>{
+   intro.classList.add("hide");
+  },500);
+ }
+},1000);
+
+let cart = 0;
+
+function addCart(){
+ cart++;
+ document.getElementById("cart").innerText=cart;
+}
+</script>
+
+</body>
+</html>
